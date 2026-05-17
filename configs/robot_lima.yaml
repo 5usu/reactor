@@ -1,0 +1,15 @@
+urdf: data/robots/lima.urdf
+
+root: torso
+
+correspondence:
+  root_pair:
+    source: pelvis
+    target: torso
+
+  pairs:
+    - {source: pelvis,     target: torso}
+    - {source: left_foot,  target: left_foot}
+    - {source: right_foot, target: right_foot}
+    - {source: left_hand,  target: left_hand}
+    - {source: right_hand, target: right_hand}

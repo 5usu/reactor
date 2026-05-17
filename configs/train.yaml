@@ -1,0 +1,47 @@
+seed: 0
+device: cuda
+
+motion_path: data/motions/amass_processed
+robot_config: configs/robot_g1.yaml
+retargeting_config: configs/retargeting.yaml
+
+num_iterations: 100000
+clip_length: 24
+batch_size: 4096
+
+ppo:
+  learning_rate: 3.0e-4
+  gamma: 0.99
+  lam: 0.95
+  clip_ratio: 0.2
+  entropy_coef: 0.0
+  value_coef: 1.0
+  max_grad_norm: 1.0
+  epochs: 5
+  minibatch_size: 4096
+
+retargeting_optimizer:
+  learning_rate: 1.0e-3
+  update_every: 1
+
+reward:
+  w_pos: 1.0
+  w_rot: 0.5
+  w_vel: 0.1
+  w_alive: 0.1
+  w_torque: 1.0e-3
+  w_action_smooth: 1.0e-2
+  w_root_force: 1.0e-2
+
+sim:
+  num_envs: 4096
+  horizon: 24
+  control_dt: 0.02
+  episode_length: 300
+  termination_height: 0.3
+  use_aux_root_wrench: true
+
+logging:
+  backend: stdout
+  log_dir: runs/reactor
+  log_every: 10

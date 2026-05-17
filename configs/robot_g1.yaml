@@ -1,0 +1,16 @@
+urdf: data/robots/unitree_g1.urdf
+
+root: pelvis
+
+correspondence:
+  root_pair:
+    source: pelvis
+    target: pelvis
+
+  pairs:
+    - {source: pelvis,     target: pelvis,                weight_pos: 1.0, weight_rot: 1.0, weight_lin_vel: 1.0, weight_ang_vel: 1.0}
+    - {source: left_foot,  target: left_ankle_roll_link,  weight_pos: 1.0, weight_rot: 0.5, weight_lin_vel: 1.0, weight_ang_vel: 0.5}
+    - {source: right_foot, target: right_ankle_roll_link, weight_pos: 1.0, weight_rot: 0.5, weight_lin_vel: 1.0, weight_ang_vel: 0.5}
+    - {source: left_hand,  target: left_wrist_link,       weight_pos: 1.0, weight_rot: 0.5, weight_lin_vel: 0.5, weight_ang_vel: 0.5}
+    - {source: right_hand, target: right_wrist_link,      weight_pos: 1.0, weight_rot: 0.5, weight_lin_vel: 0.5, weight_ang_vel: 0.5}
+    - {source: head,       target: head_link,             weight_pos: 1.0, weight_rot: 1.0, weight_lin_vel: 0.5, weight_ang_vel: 0.5}
